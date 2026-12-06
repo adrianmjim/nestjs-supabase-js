@@ -21,6 +21,11 @@
       "groupSlug": "all-major-dependencies",
       "labels": ["dependencies", "breaking"],
       "matchPackageNames": ["*"]
+    },
+    {
+      "description": "typescript-eslint only supports typescript <6.1.0",
+      "matchPackageNames": ["typescript"],
+      "allowedVersions": "<6.1.0"
     }
   ]
 }
