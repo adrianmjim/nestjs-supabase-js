@@ -105,7 +105,11 @@ describe(SupabaseCoreModuleProvider.name, () => {
 
         beforeAll(() => {
           supabaseConfigFixture = SupabaseConfigFixtures.any;
-          supabaseClientFixture = {} as SupabaseClient<unknown, never, GenericSchema>;
+          supabaseClientFixture = {} as Partial<SupabaseClient<unknown, never, GenericSchema>> as SupabaseClient<
+            unknown,
+            never,
+            GenericSchema
+          >;
 
           vitest.mocked(createClient).mockReturnValueOnce(supabaseClientFixture);
 

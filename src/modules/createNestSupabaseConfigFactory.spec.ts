@@ -17,9 +17,7 @@ describe(createNestSupabaseConfigFactory.name, () => {
       };
       nestSupabaseConfigFixture = SupabaseConfigFixtures.any;
 
-      nestSupabaseConfigFactoryFixture.createNestSupabaseConfig.mockReturnValueOnce(
-        nestSupabaseConfigFixture as unknown as NestSupabaseConfig | Promise<NestSupabaseConfig>,
-      );
+      nestSupabaseConfigFactoryFixture.createNestSupabaseConfig.mockReturnValueOnce(nestSupabaseConfigFixture);
 
       result = createNestSupabaseConfigFactory(nestSupabaseConfigFactoryFixture);
     });

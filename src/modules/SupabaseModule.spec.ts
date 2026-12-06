@@ -107,6 +107,8 @@ describe(SupabaseModule.name, () => {
         });
 
         it('should return a DynamicModule', () => {
+          const anyFunction: unknown = expect.any(Function);
+
           expect(result).toStrictEqual({
             exports: [SupabaseClient],
             module: SupabaseModule,
@@ -114,7 +116,7 @@ describe(SupabaseModule.name, () => {
               {
                 inject: [SupabaseCoreModuleProvider],
                 provide: SupabaseClient,
-                useFactory: expect.any(Function) as unknown as (...args: unknown[]) => unknown,
+                useFactory: anyFunction,
               },
             ],
           });
