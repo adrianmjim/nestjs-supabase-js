@@ -108,7 +108,7 @@ describe(BaseSupabaseAuthGuard.name, () => {
 
         supabaseAuthClientMock.getUser.mockResolvedValueOnce({
           data: { user: null },
-          error: {} as AuthError,
+          error: new AuthError('error'),
         });
 
         try {
