@@ -21,6 +21,7 @@
   "homepage": "https://github.com/adrianmjim/nestjs-supabase-js#readme",
   "license": "ISC",
   "main": "lib/index.js",
+  "packageManager": "pnpm@12.26.0",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/adrianmjim/nestjs-supabase-js.git"
