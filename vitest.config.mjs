@@ -1,12 +1,27 @@
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
-    test: {
-      coverage: {
-        all: false,
+  test: {
+    clearMocks: false,
+    projects: [
+      {
+        extends: true,
+        test: {
+          exclude: ['src/**/*.int.spec.ts'],
+          include: ['src/**/*.spec.ts'],
+          name: 'Unit',
+        },
       },
-      sequence: {
-        hooks: 'parallel',
+      {
+        extends: true,
+        test: {
+          include: ['src/**/*.int.spec.ts'],
+          name: 'Integration',
+        },
       },
+    ],
+    sequence: {
+      hooks: 'parallel',
     },
-  });
+  },
+});
